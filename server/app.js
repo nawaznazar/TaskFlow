@@ -18,10 +18,20 @@ const __dirname = path.dirname(__filename);
 // Middleware
 app.use(express.json());
 app.use(morgan("dev"));
+
+// FIX: Hardcoded CORS configuration
 app.use(cors({
-  origin: process.env.CLIENT_ORIGIN?.split(",") || "*",
-  credentials: true
+  origin: [
+    'https://task-flow-client-sooty.vercel.app',
+    'http://localhost:5173'
+  ],
+  credentials: true,
+  methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'],
+  allowedHeaders: ['Content-Type', 'Authorization', 'Accept']
 }));
+
+// Handle preflight requests
+app.options('*', cors());
 
 // Routes
 app.use("/api/auth", authRoutes);
