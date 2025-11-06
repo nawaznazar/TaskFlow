@@ -1,0 +1,8 @@
+{
+  "name": "mern-task-manager-monorepo",
+  "private": true,
+  "workspaces": [
+    "server",
+    "client"
+  ]
+}
